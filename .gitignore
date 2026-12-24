@@ -1,0 +1,13 @@
+# Upstream Noname engine clone (managed in its own git repo under noname/)
+noname/
+
+# Dependencies & build outputs
+node_modules/
+dist/
+output/
+
+# Secrets & local runtime files
+.env
+ai-companion-server/.env
+reports/
+*.log
