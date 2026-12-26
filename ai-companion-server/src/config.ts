@@ -7,6 +7,7 @@ export interface ServerConfig {
 	apiKey: string;
 	model: string;
 	reflectModel: string;
+	reasoningEffort: string;
 	timeoutMs: number;
 	maxMemoryItems: number;
 	memoryDir: string;
@@ -49,6 +50,7 @@ export function loadConfig(): ServerConfig {
 		apiKey: getEnv("OPENAI_API_KEY", ""),
 		model,
 		reflectModel: getEnv("REFLECT_MODEL", "") || model,
+		reasoningEffort: getEnv("LLM_REASONING_EFFORT", "low"),
 		timeoutMs: Number(getEnv("LLM_TIMEOUT_MS", "2500")) || 2500,
 		maxMemoryItems: Number(getEnv("MAX_MEMORY_ITEMS", "15")) || 15,
 		memoryDir: path.join(rootDir, "memory", "generals"),

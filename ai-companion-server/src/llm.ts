@@ -32,21 +32,25 @@ async function callChatCompletion(
 	const controller = new AbortController();
 	const timer = setTimeout(() => controller.abort(), timeoutMs);
 	try {
+		const reqBody: Record<string, any> = {
+			model,
+			temperature: 0.4,
+			response_format: { type: "json_object" },
+			messages: [
+				{ role: "system", content: systemPrompt },
+				{ role: "user", content: userPrompt },
+			],
+		};
+		if (config.reasoningEffort && config.reasoningEffort !== "none") {
+			reqBody.reasoning_effort = config.reasoningEffort;
+		}
 		const res = await fetch(`${config.baseUrl}/chat/completions`, {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",
 				Authorization: `Bearer ${config.apiKey}`,
 			},
-			body: JSON.stringify({
-				model,
-				temperature: 0.4,
-				response_format: { type: "json_object" },
-				messages: [
-					{ role: "system", content: systemPrompt },
-					{ role: "user", content: userPrompt },
-				],
-			}),
+			body: JSON.stringify(reqBody),
 			signal: controller.signal,
 		});
 		if (!res.ok) {

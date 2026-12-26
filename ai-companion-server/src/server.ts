@@ -5,6 +5,9 @@ import { loadMemoriesForGenerals, mergeGeneralMemory, readGeneralMemory } from "
 import type { DecideRequest, ReflectRequest } from "./types.ts";
 
 const config = loadConfig();
+let decideCalls = 0;
+let reflectCalls = 0;
+const recentBubbles: string[] = [];
 
 function sendJson(res: http.ServerResponse, status: number, payload: unknown) {
 	res.writeHead(status, {
@@ -43,7 +46,11 @@ const server = http.createServer(async (req, res) => {
 			sendJson(res, 200, {
 				ok: true,
 				model: config.model,
+				reasoning_effort: config.reasoningEffort,
 				llm_configured: Boolean(config.apiKey),
+				decide_calls: decideCalls,
+				reflect_calls: reflectCalls,
+				recent_bubbles: recentBubbles.slice(-10),
 				memory_dir: config.memoryDir,
 			});
 			return;
@@ -65,6 +72,13 @@ const server = http.createServer(async (req, res) => {
 			const ids = [body.self?.general_id, ...(body.players || []).map(p => p.general_id)].filter(Boolean);
 			const memories = await loadMemoriesForGenerals(config.memoryDir, ids);
 			const decision = await decideAction(config, body, memories);
+			decideCalls++;
+			if (decision.bubble_text) {
+				recentBubbles.push(`[${body.self?.general_name}] ${decision.bubble_text}`);
+				if (recentBubbles.length > 30) {
+					recentBubbles.shift();
+				}
+			}
 			sendJson(res, 200, decision);
 			return;
 		}
@@ -86,6 +100,7 @@ const server = http.createServer(async (req, res) => {
 					updated.push(g.general_id);
 				}
 			}
+			reflectCalls++;
 			sendJson(res, 200, {
 				ok: true,
 				updated_generals: updated,
