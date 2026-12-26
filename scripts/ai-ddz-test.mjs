@@ -23,6 +23,9 @@ const CALIBRATE = Boolean(args.calibrate);
 const GAMES_PER_CONTESTED = Number(args["per-general"] || 4);
 const TOTAL_GAMES = Number(args.games || 30);
 const WORKERS = Number(args.workers || 4);
+const DIZHU_POOL = typeof args["dizhu-pool"] === "string" && args["dizhu-pool"].trim()
+	? args["dizhu-pool"].split(",").map(s => s.trim()).filter(Boolean)
+	: null;
 
 const CONTESTED_DIZHU = [
 	"diy_jhbf_masu",
@@ -147,7 +150,12 @@ function scoreFarmersVsDizhu(f1Id, f2Id, dizhuId) {
 
 function buildDdzLineups(totalGames, weights) {
 	const dizhuList = [];
-	if (CALIBRATE) {
+	if (DIZHU_POOL && DIZHU_POOL.length) {
+		for (let i = 0; i < totalGames; i++) {
+			dizhuList.push(DIZHU_POOL[i % DIZHU_POOL.length]);
+		}
+		dizhuList.sort(() => Math.random() - 0.5);
+	} else if (CALIBRATE) {
 		for (const id of CONTESTED_DIZHU) {
 			for (let k = 0; k < GAMES_PER_CONTESTED; k++) {
 				dizhuList.push(id);

@@ -1,0 +1,76 @@
+[
+	{
+		"timestamp": "2026-12-26T14:26:07.429Z",
+		"generation": 1,
+		"mode": "2v2",
+		"pairs": 5,
+		"pop": 3,
+		"sigma": 0.18,
+		"bestWinRate": 75,
+		"bestDmgDiff": -0.5,
+		"errors": 0,
+		"promoted": true,
+		"weights": {
+			"focusTargetBonus": 1.718,
+			"lethalBurstBonus": 2.094,
+			"noShanAggression": 1.451,
+			"noWuxieAggression": 1.412,
+			"lowHpFinishWeight": 2.069,
+			"antiCounterPenalty": -2.192,
+			"dismantleBeforeAttackWeight": 1.373,
+			"saveDefensiveWeight": 1.306,
+			"aoeNoWuxieBonus": 1.535,
+			"equipArmorFocusPenalty": -0.913,
+			"handEmptyBonus": 1.132,
+			"partnerSyncWeight": 1.467,
+			"lethalThresholdMargin": -0.124,
+			"jiuLethalOrderBonus": 1.978,
+			"discardDefenseBoost": 1.334,
+			"discardOffensePenalty": -0.937,
+			"roleThreat": {
+				"burst": 1.189,
+				"bruiser": 1.121,
+				"control": 1.123,
+				"combo": 1.511,
+				"support": 0.892
+			}
+		}
+	},
+	{
+		"timestamp": "2026-12-26T14:40:22.496Z",
+		"generation": 2,
+		"mode": "2v2",
+		"pairs": 5,
+		"pop": 3,
+		"sigma": 0.16,
+		"bestWinRate": 0,
+		"bestDmgDiff": 0,
+		"errors": 0,
+		"promoted": false,
+		"weights": {
+			"focusTargetBonus": 1.718,
+			"lethalBurstBonus": 2.094,
+			"noShanAggression": 1.451,
+			"noWuxieAggression": 1.412,
+			"lowHpFinishWeight": 2.069,
+			"antiCounterPenalty": -2.192,
+			"dismantleBeforeAttackWeight": 1.373,
+			"saveDefensiveWeight": 1.306,
+			"aoeNoWuxieBonus": 1.535,
+			"equipArmorFocusPenalty": -0.913,
+			"handEmptyBonus": 1.132,
+			"partnerSyncWeight": 1.467,
+			"lethalThresholdMargin": -0.124,
+			"jiuLethalOrderBonus": 1.978,
+			"discardDefenseBoost": 1.334,
+			"discardOffensePenalty": -0.937,
+			"roleThreat": {
+				"burst": 1.189,
+				"bruiser": 1.121,
+				"control": 1.123,
+				"combo": 1.511,
+				"support": 0.892
+			}
+		}
+	}
+]
