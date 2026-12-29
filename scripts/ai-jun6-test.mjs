@@ -257,8 +257,8 @@ async function runJun6Game(port, gameIdx, lineup, maxMs = 50000) {
 				if (p.name === "diy_swyl_shen_zhangjiao" && !p.isOut()) {
 					p.out("diy_swyl_wangyu");
 					const host = game.players.find(q => q !== p && q.isIn() && !q.isDisabledJudge());
-					if (host && !host.hasJudge("diy_swyl_shandian")) {
-						const ex = game.createCard2("diy_swyl_shandian", "spade", 1);
+					if (host && !host.hasJudge("diy_shenzhangjiao_shandian")) {
+						const ex = game.createCard2("diy_shenzhangjiao_shandian", "spade", 9);
 						ex.storage = { diy_swyl_owner: p };
 						p.storage.diy_swyl_shandian_card = ex;
 						host.addJudge(ex, [ex]);

@@ -37,12 +37,15 @@ const ALL_28_GENERALS = [
 	"diy_cwwz_zhonghui",
 	"diy_cwwz_xunyu",
 	"diy_cwwz_wanglang",
+	"diy_cwwz_zhenji",
 	"diy_jbhc_mou_xusheng",
 	"diy_jbhc_taishici",
 	"diy_jbhc_sunjian",
+	"diy_jbhc_sunshangxiang",
 	"diy_xmfw_zhangling",
 	"diy_xmfw_zuoci",
 	"diy_xmfw_majun",
+	"diy_xmfw_huangyueying",
 	"diy_jhbf_mou_zhugeliang",
 	"diy_jhbf_feiyi",
 	"diy_jhbf_jiangwei",
@@ -58,13 +61,32 @@ const ALL_28_GENERALS = [
 	"diy_whxh_guanyu",
 	"diy_wzlj_zhanghe",
 	"diy_wzlj_zhangliao",
+	"diy_wzlj_yujin",
+	"diy_wzlj_xuhuang",
+	"diy_wzlj_yuejin",
 	"diy_xjyh_limi",
 	"diy_xjyh_zhanghua",
 	"diy_xjyh_yanghu",
+	"diy_xjyh_wangyuanji",
+	"diy_xjyh_simazhao",
 	"diy_wwqm_liru",
 	"diy_wwqm_jiaxu",
 	"diy_swyl_shen_zhangjiao",
 	"diy_swyl_shen_xuyou",
+	"diy_cbfj_lusu",
+	"diy_swyl_shenmaliang",
+	"diy_xjyh_simayi",
+	"diy_nmrq_wutugu",
+	"diy_nmrq_zhurong",
+	"diy_nmrq_huaman",
+	"diy_nmrq_menghuo",
+	"diy_swyl_modiaochan",
+	"diy_qgjs_daqiao",
+	"diy_qgjs_xiaoqiao",
+	"diy_qgjs_caiwenji",
+	"diy_qxgj_yuanshao",
+	"diy_qxgj_liuyan",
+	"diy_wwqm_fazheng",
 ];
 
 const ROLE_MAP = {
@@ -81,6 +103,10 @@ const ROLE_MAP = {
 	diy_xjyh_zhanghua: { role: "burst", tags: ["draw"] },
 	diy_dwhs_zhugeke: { role: "burst", tags: ["fragile", "wu"] },
 	diy_wzlj_zhangliao: { role: "burst", tags: ["wei"] },
+	diy_xmfw_huangyueying: { role: "burst", tags: ["draw", "fragile"] },
+	diy_xjyh_simazhao: { role: "burst", tags: ["draw", "jin"] },
+	diy_jbhc_sunshangxiang: { role: "burst", tags: ["draw", "wu"] },
+	diy_wzlj_yuejin: { role: "burst", tags: ["draw", "wei"] },
 	// bruiser（前排战士，5 人）
 	diy_whxh_zhaoyun: { role: "bruiser", tags: ["sustain", "shu"] },
 	diy_jhbf_jiangwei: { role: "bruiser", tags: ["sustain", "shu"] },
@@ -89,12 +115,21 @@ const ROLE_MAP = {
 	diy_cwwz_zhonghui: { role: "bruiser", tags: ["sustain", "wei"] },
 	diy_jhbf_mouweiyan: { role: "bruiser", tags: ["sustain", "shu"] },
 	diy_whxh_guanyu: { role: "bruiser", tags: ["protect", "shu"] },
+	diy_wzlj_yujin: { role: "bruiser", tags: ["protect", "tank", "wei"] },
+	diy_wzlj_xuhuang: { role: "bruiser", tags: ["sustain", "wei"] },
 	// control（谋略运营，14 人）
 	diy_cwwz_xunxu: { role: "control", tags: ["draw", "wei"] },
 	diy_sftx_caocao: { role: "control", tags: ["sustain", "wei"] },
 	diy_jhbf_feiyi: { role: "control", tags: ["draw", "shu"] },
 	diy_xmfw_majun: { role: "control", tags: ["draw", "wei"] },
 	diy_cbfj_pangtong: { role: "control", tags: ["draw", "shu"] },
+	diy_swyl_modiaochan: { role: "control", tags: ["control", "fragile", "mo"] },
+	diy_qgjs_daqiao: { role: "control", tags: ["draw", "control", "wu"] },
+	diy_qgjs_xiaoqiao: { role: "control", tags: ["draw", "wu"] },
+	diy_qgjs_caiwenji: { role: "control", tags: ["draw", "sustain"] },
+	diy_qxgj_yuanshao: { role: "burst", tags: ["draw", "qun"] },
+	diy_qxgj_liuyan: { role: "burst", tags: ["draw", "qun"] },
+	diy_wwqm_fazheng: { role: "control", tags: ["draw", "protect", "shu"] },
 	diy_jhbf_mou_zhugeliang: { role: "control", tags: ["shu"] },
 	diy_sftx_sunquan: { role: "control", tags: ["draw", "wu"] },
 	diy_cwwz_zhongyao: { role: "control", tags: ["draw", "wei"] },
@@ -106,6 +141,15 @@ const ROLE_MAP = {
 	diy_xmfw_zuoci: { role: "control", tags: ["fragile"] },
 	diy_wwqm_jiaxu: { role: "control", tags: ["control"] },
 	diy_xjyh_yanghu: { role: "control", tags: ["draw", "jin"] },
+	diy_xjyh_wangyuanji: { role: "control", tags: ["draw", "protect", "jin"] },
+	diy_cwwz_zhenji: { role: "control", tags: ["draw", "wei"] },
+	diy_cbfj_lusu: { role: "control", tags: ["draw", "protect", "wu"] },
+	diy_swyl_shenmaliang: { role: "control", tags: ["draw", "shen"] },
+	diy_xjyh_simayi: { role: "control", tags: ["draw", "jin"] },
+	diy_nmrq_wutugu: { role: "bruiser", tags: ["tank", "nanman"] },
+	diy_nmrq_zhurong: { role: "burst", tags: ["nanman", "shu"] },
+	diy_nmrq_huaman: { role: "control", tags: ["draw", "protect", "nanman", "shu"] },
+	diy_nmrq_menghuo: { role: "bruiser", tags: ["sustain", "nanman", "shu"] },
 	// combo（强联动核，2 人）
 	diy_swyl_shen_zhangjiao: { role: "combo", tags: ["combo"] },
 	diy_cwwz_dongzhao: { role: "combo", tags: ["combo", "wei"] },
@@ -367,8 +411,8 @@ async function runSingleGame(port, gameIdx, lineup, maxMs = 42000) {
 				if (p.name === "diy_swyl_shen_zhangjiao" && !p.isOut()) {
 					p.out("diy_swyl_wangyu");
 					const host = game.players.find(q => q !== p && q.isIn() && !q.isDisabledJudge());
-					if (host && !host.hasJudge("diy_swyl_shandian")) {
-						const ex = game.createCard2("diy_swyl_shandian", "spade", 1);
+					if (host && !host.hasJudge("diy_shenzhangjiao_shandian")) {
+						const ex = game.createCard2("diy_shenzhangjiao_shandian", "spade", 9);
 						ex.storage = { diy_swyl_owner: p };
 						p.storage.diy_swyl_shandian_card = ex;
 						host.addJudge(ex, [ex]);

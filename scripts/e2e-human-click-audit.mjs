@@ -328,6 +328,31 @@ async function auditOneGeneral(port, generalId) {
 					const r = skipBtn.getBoundingClientRect();
 					return { skipBtn: { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) } };
 				}
+				// 乐进【先登】可拖拽阶段排序弹窗：校验每张卡片在视口内且无遮挡，返回坐标供点击互换/拖拽并点确定
+				const xdModal = document.getElementById('diy-xd-backdrop');
+				if (xdModal) {
+					const xdCards = Array.from(xdModal.querySelectorAll('#diy-xd-list .diy-xd-card')).map(c => {
+						const r = c.getBoundingClientRect();
+						const cx = Math.round(r.left + r.width / 2);
+						const cy = Math.round(r.top + r.height / 2);
+						const hit = document.elementFromPoint(cx, cy);
+						return {
+							phase: c.dataset.phase,
+							cx,
+							cy,
+							inBounds: r.left >= -2 && r.top >= -2 && r.right <= ${VIEWPORT_W} + 2 && r.bottom <= ${VIEWPORT_H} + 2,
+							hitOk: Boolean(hit && (hit === c || c.contains(hit))),
+						};
+					});
+					const okEl = document.getElementById('diy-xd-confirm');
+					const okR = okEl ? okEl.getBoundingClientRect() : null;
+					return {
+						xdModal: {
+							cards: xdCards,
+							ok: okR ? { cx: Math.round(okR.left + okR.width / 2), cy: Math.round(okR.top + okR.height / 2) } : null,
+						},
+					};
+				}
 				const isMyTurn = _status.currentPhase === game.me;
 				const phaseId = isMyTurn ? ((game.roundNumber || 1) + "_" + (game.me.phaseNumber || 0)) : null;
 
@@ -429,6 +454,23 @@ async function auditOneGeneral(port, generalId) {
 			if (state.skipBtn) {
 				await cdp.mouseClick(state.skipBtn.x, state.skipBtn.y);
 				await sleep(250);
+				continue;
+			}
+			if (state.xdModal) {
+				const { cards: xdCards, ok } = state.xdModal;
+				if (!xdCards?.length || !ok) throw new Error("先登阶段排序弹窗缺少卡片或确定按钮");
+				const bad = xdCards.find(c => !c.inBounds || !c.hitOk);
+				if (bad) throw new Error(`先登卡片异常: ${JSON.stringify(bad)}`);
+				// 测试点击两张卡片互换位置（把 phaseJudge 与最后一张互换）
+				if (xdCards.length >= 2) {
+					await cdp.mouseClick(xdCards[0].cx, xdCards[0].cy);
+					await sleep(120);
+					await cdp.mouseClick(xdCards[xdCards.length - 1].cx, xdCards[xdCards.length - 1].cy);
+					await sleep(120);
+				}
+				await cdp.mouseClick(ok.cx, ok.cy);
+				stats.clicks += 3;
+				await sleep(300);
 				continue;
 			}
 			if (state.done) {

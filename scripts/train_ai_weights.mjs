@@ -62,6 +62,10 @@ const ROLE_MAP = {
 	diy_xjyh_zhanghua: { role: "burst", dizhu: 1.2 },
 	diy_dwhs_zhugeke: { role: "burst", dizhu: 0.4 },
 	diy_wzlj_zhangliao: { role: "burst", dizhu: 1.2 },
+	diy_xmfw_huangyueying: { role: "burst", dizhu: 1.2 },
+	diy_xjyh_simazhao: { role: "burst", dizhu: 1.2 },
+	diy_jbhc_sunshangxiang: { role: "burst", dizhu: 1.1 },
+	diy_wzlj_yuejin: { role: "burst", dizhu: 1.2 },
 	diy_whxh_zhaoyun: { role: "bruiser", dizhu: 1.2 },
 	diy_jhbf_jiangwei: { role: "bruiser", dizhu: 1.2 },
 	diy_jbhc_sunjian: { role: "bruiser", dizhu: 0 },
@@ -69,6 +73,8 @@ const ROLE_MAP = {
 	diy_cwwz_zhonghui: { role: "bruiser", dizhu: 1.2 },
 	diy_jhbf_mouweiyan: { role: "bruiser", dizhu: 1.1 },
 	diy_whxh_guanyu: { role: "bruiser", dizhu: 1.2 },
+	diy_wzlj_yujin: { role: "bruiser", dizhu: 1.0 },
+	diy_wzlj_xuhuang: { role: "bruiser", dizhu: 1.1 },
 	diy_cwwz_xunxu: { role: "control", dizhu: 1.2 },
 	diy_sftx_caocao: { role: "control", dizhu: 1.2 },
 	diy_jhbf_feiyi: { role: "control", dizhu: 1.2 },
@@ -85,6 +91,15 @@ const ROLE_MAP = {
 	diy_xmfw_zuoci: { role: "control", dizhu: 0 },
 	diy_wwqm_jiaxu: { role: "control", dizhu: 0.9 },
 	diy_xjyh_yanghu: { role: "control", dizhu: 1.0 },
+	diy_xjyh_wangyuanji: { role: "control", dizhu: 0.9 },
+	diy_cwwz_zhenji: { role: "control", dizhu: 1.2 },
+	diy_cbfj_lusu: { role: "control", dizhu: 0.9 },
+	diy_swyl_shenmaliang: { role: "control", dizhu: 1.2 },
+	diy_xjyh_simayi: { role: "control", dizhu: 1.2 },
+	diy_nmrq_wutugu: { role: "bruiser", dizhu: 1.0 },
+	diy_nmrq_zhurong: { role: "burst", dizhu: 1.1 },
+	diy_nmrq_huaman: { role: "control", dizhu: 0.9 },
+	diy_nmrq_menghuo: { role: "bruiser", dizhu: 1.2 },
 	diy_swyl_shen_zhangjiao: { role: "combo", dizhu: 0 },
 	diy_cwwz_dongzhao: { role: "combo", dizhu: 0 },
 	diy_cwwz_xunyu: { role: "support", dizhu: 0 },
@@ -405,8 +420,8 @@ async function runMirrorGame(port, tag, lineup, sideAWeights, sideBWeights, side
 				if (p.name === "diy_swyl_shen_zhangjiao" && !p.isOut()) {
 					p.out("diy_swyl_wangyu");
 					const host = game.players.find(q => q !== p && q.isIn() && !q.isDisabledJudge());
-					if (host && !host.hasJudge("diy_swyl_shandian")) {
-						const ex = game.createCard2("diy_swyl_shandian", "spade", 1);
+					if (host && !host.hasJudge("diy_shenzhangjiao_shandian")) {
+						const ex = game.createCard2("diy_shenzhangjiao_shandian", "spade", 9);
 						ex.storage = { diy_swyl_owner: p };
 						p.storage.diy_swyl_shandian_card = ex;
 						host.addJudge(ex, [ex]);
